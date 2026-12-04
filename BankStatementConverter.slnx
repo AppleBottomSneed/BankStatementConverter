@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BankStatementConverter.Core.Tests/BankStatementConverter.Core.Tests.csproj" />
+  <Project Path="BankStatementConverter.Core/BankStatementConverter.Core.csproj" />
+  <Project Path="BankStatementConverter/BankStatementConverter.csproj" />
+</Solution>

@@ -1,0 +1,17 @@
+# Claude Code
+CLAUDE.md
+.claude/
+
+# Build output
+bin/
+obj/
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Test results
+TestResults/
