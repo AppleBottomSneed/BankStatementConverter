@@ -10,20 +10,53 @@
                 Margin="0,20,0,0"
                 Aspect="AspectFit"
                 SemanticProperties.Description="dot net bot riding a rocket" />
-
             <Label
                 Text="Bank Statement PDF to CSV Converter"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
-            <Label
-                Text="Select or drag and drop bank statements in PDF format "
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
-
-            <HorizontalStackLayout>
+            <Border 
+                Padding="50" 
+                MaximumWidthRequest="700"
+                MaximumHeightRequest="800"
+                BackgroundColor="#DDE9DC"
+                Opacity="30"
+                Stroke="Gray"
+                StrokeThickness="1.5"
+                StrokeDashArray="2,2"
+                StrokeLineCap="Square"
                 
+                >
+
+                <VerticalStackLayout HorizontalOptions="Center"  >
+                    <Image
+                        Source="dragndrop.png"
+                        HeightRequest="185"
+                        Margin="0,20,0,0"
+                        Aspect="AspectFit"
+                        SemanticProperties.Description="PDF Converter drag and drop box" />
+                    <Label Padding="20" Text="Drag and drop" HorizontalTextAlignment="Center" FontSize="30" TextColor="Grey"/>
+                    <Label Padding="10" Text="Or" HorizontalTextAlignment="Center" FontSize="30" TextColor="Black"/>
+                    <Button Margin="10" Text="Upload Bank Statement" BackgroundColor="#024A55" Clicked="OnPickClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout HorizontalOptions="Center" >
+                
+
+                <Label
+                    Text="Select or drag and drop bank statements in PDF format "
+                    Style="{StaticResource SubHeadline}"
+                    SemanticProperties.HeadingLevel="Level2"
+                    SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+            
+                <ActivityIndicator IsRunning="{Binding IsConverting}" />
+                <Label HorizontalTextAlignment="Center" Text="{Binding StatusText}" />
+                <Label Text="{Binding WarningsText}" IsVisible="{Binding HasWarnings}" TextColor="#FF0202" />
+            </VerticalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="30">
+                <Button Text="Copy CSV Text" Clicked="OnCopyClicked" IsVisible="{Binding HasResult}" BackgroundColor="#4E851C" />
+                <Button Text="Save CSV File" Clicked="OnSaveClicked" IsVisible="{Binding HasResult}" BackgroundColor="#3C7DF3" />
             </HorizontalStackLayout>
             
         </VerticalStackLayout>
